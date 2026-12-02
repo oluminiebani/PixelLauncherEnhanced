@@ -52,6 +52,41 @@
     </com.drdisagree.pixellauncherenhanced.ui.preferences.PreferenceCategory>
 
     <com.drdisagree.pixellauncherenhanced.ui.preferences.PreferenceCategory
+        android:key="xposed_gestures_motion"
+        android:icon="@drawable/ic_section_home_gestures"
+        android:title="@string/section_motion_gestures_title"
+        app:iconSpaceReserved="false">
+
+        <com.drdisagree.pixellauncherenhanced.ui.preferences.SwitchPreference
+            android:defaultValue="false"
+            android:key="xposed_shakegravity"
+            android:summary="@string/shake_gravity_desc"
+            android:title="@string/shake_gravity_title"
+            app:iconSpaceReserved="false" />
+
+        <com.drdisagree.pixellauncherenhanced.ui.preferences.SliderPreference
+            android:key="xposed_shakegravitysensitivity"
+            android:title="@string/shake_gravity_sensitivity_title"
+            app:defaultValue="8"
+            app:iconSpaceReserved="false"
+            app:maxVal="15"
+            app:minVal="3"
+            app:showResetButton="true"
+            app:tickInterval="1" />
+
+        <com.drdisagree.pixellauncherenhanced.ui.preferences.SliderPreference
+            android:key="xposed_shakegravitystrength"
+            android:title="@string/shake_gravity_strength_title"
+            app:defaultValue="10"
+            app:iconSpaceReserved="false"
+            app:maxVal="20"
+            app:minVal="5"
+            app:showResetButton="true"
+            app:tickInterval="1" />
+
+    </com.drdisagree.pixellauncherenhanced.ui.preferences.PreferenceCategory>
+
+    <com.drdisagree.pixellauncherenhanced.ui.preferences.PreferenceCategory
         android:key="xposed_gestures_navigation"
         android:icon="@drawable/ic_section_navigation"
         android:title="@string/section_navigation_title"

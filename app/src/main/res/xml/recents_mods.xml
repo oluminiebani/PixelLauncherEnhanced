@@ -108,6 +108,37 @@
     </com.drdisagree.pixellauncherenhanced.ui.preferences.PreferenceCategory>
 
     <com.drdisagree.pixellauncherenhanced.ui.preferences.PreferenceCategory
+        android:key="xposed_recents_animations"
+        android:icon="@drawable/ic_section_general"
+        android:title="@string/section_app_animation_title"
+        app:iconSpaceReserved="false">
+
+        <com.drdisagree.pixellauncherenhanced.ui.preferences.SwitchPreference
+            android:defaultValue="false"
+            android:key="xposed_smoothappopenanimation"
+            android:summary="@string/smooth_app_open_desc"
+            android:title="@string/smooth_app_open_title"
+            app:iconSpaceReserved="false" />
+
+        <com.drdisagree.pixellauncherenhanced.ui.preferences.SwitchPreference
+            android:defaultValue="false"
+            android:key="xposed_smoothappcloseanimation"
+            android:summary="@string/smooth_app_close_desc"
+            android:title="@string/smooth_app_close_title"
+            app:iconSpaceReserved="false" />
+
+        <com.drdisagree.pixellauncherenhanced.ui.preferences.ListPreference
+            android:defaultValue="ease"
+            android:dialogTitle="@string/smooth_app_animation_style_title"
+            android:entries="@array/smooth_app_animation_style_str"
+            android:entryValues="@array/smooth_app_animation_style_value"
+            android:key="xposed_smoothappanimationstyle"
+            android:title="@string/smooth_app_animation_style_title"
+            app:iconSpaceReserved="false" />
+
+    </com.drdisagree.pixellauncherenhanced.ui.preferences.PreferenceCategory>
+
+    <com.drdisagree.pixellauncherenhanced.ui.preferences.PreferenceCategory
         android:key="xposed_recents_general"
         android:icon="@drawable/ic_section_general"
         android:title="@string/section_general_title"

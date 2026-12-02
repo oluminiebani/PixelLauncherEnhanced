@@ -107,6 +107,18 @@
         <item>oxygen</item>
     </string-array>
 
+    <string-array name="smooth_app_animation_style_str" translatable="false">
+        <item>Ease out</item>
+        <item>Spring</item>
+        <item>iOS-like</item>
+    </string-array>
+
+    <string-array name="smooth_app_animation_style_value" translatable="false">
+        <item>ease</item>
+        <item>spring</item>
+        <item>ios</item>
+    </string-array>
+
     <string-array name="freeform_mode_str">
         <item>AOSP Origin</item>
         <item>Sunshine MiFreeform</item>

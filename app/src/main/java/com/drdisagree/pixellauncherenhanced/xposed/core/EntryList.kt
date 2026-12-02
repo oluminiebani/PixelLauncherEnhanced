@@ -36,14 +36,17 @@ import com.drdisagree.pixellauncherenhanced.xposed.mods.IconLabels
 import com.drdisagree.pixellauncherenhanced.xposed.mods.IconTextSize
 import com.drdisagree.pixellauncherenhanced.xposed.mods.LauncherSettings
 import com.drdisagree.pixellauncherenhanced.xposed.mods.LauncherUtils
+import com.drdisagree.pixellauncherenhanced.xposed.mods.LauncherVisualEffects
 import com.drdisagree.pixellauncherenhanced.xposed.mods.LockLayout
 import com.drdisagree.pixellauncherenhanced.xposed.mods.NotificationDots
 import com.drdisagree.pixellauncherenhanced.xposed.mods.OpacityModifier
 import com.drdisagree.pixellauncherenhanced.xposed.mods.PageTransitions
 import com.drdisagree.pixellauncherenhanced.xposed.mods.QuickLaunch
 import com.drdisagree.pixellauncherenhanced.xposed.mods.SearchPillAboveDock
+import com.drdisagree.pixellauncherenhanced.xposed.mods.ShakeGravity
 import com.drdisagree.pixellauncherenhanced.xposed.mods.ShortcutBadge
 import com.drdisagree.pixellauncherenhanced.xposed.mods.SmartSpace
+import com.drdisagree.pixellauncherenhanced.xposed.mods.SmoothAppTransitions
 import com.drdisagree.pixellauncherenhanced.xposed.mods.TaskbarHandle
 import com.drdisagree.pixellauncherenhanced.xposed.mods.ThemedIcons
 import com.drdisagree.pixellauncherenhanced.xposed.mods.ThemedIconsColor
@@ -64,6 +67,8 @@ object EntryList {
         OpacityModifier::class.java,
         BlurPanels::class.java,
         GestureMod::class.java,
+        LauncherVisualEffects::class.java,
+        ShakeGravity::class.java,
         HotseatMod::class.java,
         SearchPillAboveDock::class.java,
         FreeformMod::class.java,
@@ -84,6 +89,7 @@ object EntryList {
         ClearAllButton::class.java,
         RecentsMemInfo::class.java,
         RecentsStyles::class.java,
+        SmoothAppTransitions::class.java,
         RecentsAppLock::class.java,
         GridOptions::class.java,
         HideApps::class.java,

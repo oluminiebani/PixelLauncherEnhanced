@@ -113,6 +113,20 @@ object PrefsHelper {
 
             ICON_BACKGROUND -> getBoolean(HOME_THEMED_ICONS)
 
+            com.drdisagree.pixellauncherenhanced.data.common.Constants.LAUNCHER_ICON_STRETCH_INTENSITY ->
+                getBoolean(com.drdisagree.pixellauncherenhanced.data.common.Constants.LAUNCHER_ICON_STRETCH)
+
+            com.drdisagree.pixellauncherenhanced.data.common.Constants.WORKSPACE_OVERSCROLL_INTENSITY ->
+                getBoolean(com.drdisagree.pixellauncherenhanced.data.common.Constants.WORKSPACE_OVERSCROLL_STRETCH)
+
+            com.drdisagree.pixellauncherenhanced.data.common.Constants.SMOOTH_APP_ANIMATION_STYLE ->
+                getBoolean(com.drdisagree.pixellauncherenhanced.data.common.Constants.SMOOTH_APP_OPEN_ANIMATION) ||
+                        getBoolean(com.drdisagree.pixellauncherenhanced.data.common.Constants.SMOOTH_APP_CLOSE_ANIMATION)
+
+            com.drdisagree.pixellauncherenhanced.data.common.Constants.SHAKE_GRAVITY_SENSITIVITY,
+            com.drdisagree.pixellauncherenhanced.data.common.Constants.SHAKE_GRAVITY_STRENGTH ->
+                getBoolean(com.drdisagree.pixellauncherenhanced.data.common.Constants.SHAKE_GRAVITY)
+
             FOLDER_BACKGROUND,
             WIDGET_BACKGROUND -> true
 
