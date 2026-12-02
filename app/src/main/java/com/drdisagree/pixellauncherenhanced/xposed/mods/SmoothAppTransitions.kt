@@ -89,9 +89,17 @@ class SmoothAppTransitions(context: Context) : ModPack(context) {
                 }
                 "ios" -> {
                     // best-effort; ignored on unsupported builds
-                    opts.javaClass.getMethod("setTransientLaunch").invoke(opts)
+                    runCatching { opts.javaClass.getMethod("setTransientLaunch").invoke(opts) }
                 }
             }
+            val bundle = opts.toBundle()
+            val anim = when (style) {
+                "ios" -> intArrayOf(android.R.anim.fade_in, android.R.anim.fade_out)
+                "spring" -> intArrayOf(android.R.anim.slide_in_left, android.R.anim.slide_out_right)
+                else -> intArrayOf(android.R.anim.fade_in, android.R.anim.fade_out)
+            }
+            bundle.putInt("android.activity.launchEnterAnimation", anim[0])
+            bundle.putInt("android.activity.launchExitAnimation", anim[1])
         } catch (_: Throwable) {}
     }
 }

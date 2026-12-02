@@ -111,12 +111,20 @@ class ShakeGravity(context: Context) : ModPack(context) {
             suppressError = true
         ) ?: return
 
-        launcherClass.hookMethod("onResume")
+        launcherClass.hookMethod("onResume", "onStart")
             .suppressError()
             .runAfter { param ->
                 val activity = param.thisObject as? Activity ?: return@runAfter
                 activityRef = activity
                 if (enabled) registerSensor(activity)
+            }
+
+        launcherClass.hookMethod("onWindowFocusChanged")
+            .suppressError()
+            .runAfter { param ->
+                val activity = param.thisObject as? Activity ?: return@runAfter
+                val hasFocus = param.args.getOrNull(0) as? Boolean ?: true
+                if (hasFocus && enabled) registerSensor(activity) else if (!hasFocus) restoreAll(animated = false)
             }
 
         launcherClass.hookMethod("onPause", "onStop", "onDestroy")
@@ -169,7 +177,43 @@ class ShakeGravity(context: Context) : ModPack(context) {
         }
         hotseat?.let { collectChildren(it) }
 
-        if (bodies.isEmpty()) collectChildren(root)
+        if (bodies.isEmpty()) collectAllViews(root)
+    }
+
+    private fun collectAllViews(container: ViewGroup) {
+        for (i in 0 until container.childCount) {
+            val child = container.getChildAt(i) ?: continue
+            if (!child.isShown || child.width <= 0 || child.height <= 0) continue
+            if (child is ViewGroup && child.javaClass.name.contains("CellLayout")) {
+                collectChildren(child)
+                continue
+            }
+            val cn = child.javaClass.name
+            val isIcon = cn.contains("BubbleTextView") || cn.contains("FolderIcon") || cn.contains("AppWidgetHostView") || cn.contains("LauncherAppWidgetHostView")
+            if (isIcon) addBody(child, container) else if (child is ViewGroup) collectAllViews(child)
+        }
+    }
+
+    private fun addBody(child: View, container: ViewGroup) {
+        bodies.add(
+            Body(
+                view = child,
+                parent = container,
+                startX = child.x,
+                startY = child.y,
+                startTx = child.translationX,
+                startTy = child.translationY,
+                startRot = child.rotation,
+                startScaleX = child.scaleX,
+                startScaleY = child.scaleY,
+                x = 0f,
+                y = 0f,
+                vx = Random.nextFloat() * 20f - 10f,
+                vy = 0f,
+                rot = child.rotation,
+                vr = Random.nextFloat() * 30f - 15f
+            )
+        )
     }
 
     private fun collectChildren(container: ViewGroup) {
@@ -177,32 +221,12 @@ class ShakeGravity(context: Context) : ModPack(context) {
             val child = container.getChildAt(i) ?: continue
             if (!child.isShown || child.width <= 0 || child.height <= 0) continue
             val cn = child.javaClass.name
-            val isIcon = cn.contains("BubbleTextView") || cn.contains("FolderIcon") || cn.contains("AppWidgetHostView")
+            val isIcon = cn.contains("BubbleTextView") || cn.contains("FolderIcon") || cn.contains("AppWidgetHostView") || cn.contains("LauncherAppWidgetHostView")
             if (!isIcon) {
-                if (child is ViewGroup && cn.contains("CellLayout")) collectChildren(child)
+                if (child is ViewGroup) collectChildren(child)
                 continue
             }
-            val loc = IntArray(2)
-            child.getLocationOnScreen(loc)
-            bodies.add(
-                Body(
-                    view = child,
-                    parent = container,
-                    startX = child.x,
-                    startY = child.y,
-                    startTx = child.translationX,
-                    startTy = child.translationY,
-                    startRot = child.rotation,
-                    startScaleX = child.scaleX,
-                    startScaleY = child.scaleY,
-                    x = 0f,
-                    y = 0f,
-                    vx = Random.nextFloat() * 20f - 10f,
-                    vy = 0f,
-                    rot = child.rotation,
-                    vr = Random.nextFloat() * 30f - 15f
-                )
-            )
+            addBody(child, container)
         }
     }
 
