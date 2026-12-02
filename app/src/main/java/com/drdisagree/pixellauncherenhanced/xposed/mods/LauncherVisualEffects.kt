@@ -64,8 +64,8 @@ class LauncherVisualEffects(context: Context) : ModPack(context) {
     }
 
     private fun hookIconTouch() {
-        val touchHandler: (Any, MotionEvent) -> Unit = { target, event ->
-            val view = target as? View ?: return@touchHandler
+        val touchHandler: (Any, MotionEvent) -> Unit = handler@{ target, event ->
+            val view = target as? View ?: return@handler
             val id = System.identityHashCode(view)
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
